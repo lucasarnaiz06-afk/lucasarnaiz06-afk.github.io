@@ -20,6 +20,8 @@ website:
             href: primes.qmd
       - text: "Data Ethics"
         href: bitcoin-ethics.qmd
+      - text: "Traffic Stops"
+        href: traffic.qmd
 
 format:
   html:
