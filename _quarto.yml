@@ -8,7 +8,7 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - text: "Data Viz"
+      - text: "Projects"
         menu:
           - text: "Coffee Ratings"
             href: coffee.qmd
@@ -18,10 +18,12 @@ website:
             href: satoshi.qmd
           - text: "Prime Numbers Simulation"
             href: primes.qmd
-      - text: "Data Ethics"
+      - text: "Bitcoin Surveillance Ethics"
         href: bitcoin-ethics.qmd
       - text: "Traffic Stops"
         href: traffic.qmd
+      - text: "Traffic Stops Slides"
+        href: slides.qmd
 
 format:
   html:

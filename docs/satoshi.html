@@ -8,7 +8,7 @@
 
 <meta name="author" content="Lucas Arnaiz">
 <meta name="dcterms.date" content="2026-10-14">
-<meta name="description" content="Analysis of Satoshi Nakamoto’s forum posts and emails">
+<meta name="description" content="Analysis of Satoshi Nakamoto’s forum posts">
 
 <title>Satoshi Nakamoto Text Analysis – Lucas Arnaiz</title>
 <style>
@@ -312,10 +312,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-viz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Data Viz</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Projects</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-viz">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
         <li>
     <a class="dropdown-item" href="./coffee.html">
  <span class="dropdown-text">Coffee Ratings</span></a>
@@ -336,11 +336,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
   <li class="nav-item">
     <a class="nav-link" href="./bitcoin-ethics.html"> 
-<span class="menu-text">Data Ethics</span></a>
+<span class="menu-text">Bitcoin Surveillance Ethics</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./traffic.html"> 
 <span class="menu-text">Traffic Stops</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./slides.html"> 
+<span class="menu-text">Traffic Stops Slides</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -355,11 +359,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a></li>
+  <li><a href="#who-did-satoshi-reply-to" id="toc-who-did-satoshi-reply-to" class="nav-link" data-scroll-target="#who-did-satoshi-reply-to">Who Did Satoshi Reply To?</a></li>
+  <li><a href="#when-was-satoshi-most-active" id="toc-when-was-satoshi-most-active" class="nav-link" data-scroll-target="#when-was-satoshi-most-active">When Was Satoshi Most Active?</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content column-page" id="quarto-document-content" tabindex="-1">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -369,12 +384,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    <p>Analysis of Satoshi Nakamoto’s forum posts and emails</p>
+    <p>Analysis of Satoshi Nakamoto’s forum posts</p>
   </div>
 </div>
 
 
-<div class="quarto-title-meta column-page">
+<div class="quarto-title-meta column-page-left">
 
     <div>
     <div class="quarto-title-meta-heading">Author</div>
@@ -398,9 +413,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>Introduction</strong> This analysis explores the text that Satoshi Nakamoto, the creator of Bitcoin, left behind on forums and through emails.</p>
-<p><strong>Data Sources:</strong> This dataset contains a collection of messages attributed to Satoshi Nakamoto, the pseudonymous creator of Bitcoin. Sourced from Bitcoin Forum. This dataset provides insights into the thoughts, technical discussions, and philosophies of one of the most enigmatic figures in modern finance and cryptography. - <a href="https://www.kaggle.com/datasets/leandrowrzecionek/satoshi-nakamato-messages">Kaggle Dataset</a> via Leandro Wrzecionek - Original source: Satoshi Nakamoto’s posts on the Bitcoin Forum (BitcoinTalk), archived by the <a href="https://satoshi.nakamotoinstitute.org/posts/">Satoshi Nakamoto Institute</a></p>
-<p><strong>Analysis</strong></p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>This analysis explores the text that Satoshi Nakamoto, the creator of Bitcoin, left behind on forums.</p>
+</section>
+<section id="data-sources" class="level2">
+<h2 class="anchored" data-anchor-id="data-sources">Data Sources</h2>
+<p>This dataset contains a collection of messages attributed to Satoshi Nakamoto, the pseudonymous creator of Bitcoin. Sourced from Bitcoin Forum. This dataset provides insights into the thoughts, technical discussions, and philosophies of one of the most enigmatic figures in modern finance and cryptography.</p>
+<p>Full citations for the dataset and the original forum posts are listed in the References section at the end of this page.</p>
+</section>
+<section id="analysis" class="level2">
+<h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -411,83 +434,164 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#clean the data</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>satoshi_clean <span class="ot">&lt;-</span> satoshi <span class="sc">|&gt;</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Message)) <span class="sc">|&gt;</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Message =</span> <span class="fu">str_replace_all</span>(Message, <span class="st">"\u00a0"</span>, <span class="st">" "</span>), <span class="co">#this dataset contains NO-BREAK SPACES, so I replaced them with normal spaces to make it easier down the road</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>         <span class="at">has_quote =</span> <span class="fu">str_detect</span>(Message, <span class="st">"Quote from:"</span>)) <span class="co">#creates a new column, has_quote, marking whether the message was a reply to someone else's post</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">#isolate for replies</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>quotes <span class="ot">&lt;-</span> satoshi_clean <span class="sc">|&gt;</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(has_quote) <span class="sc">|&gt;</span> <span class="co"># keep only the messages where Satoshi quotes someone</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">header =</span> <span class="fu">str_extract</span>(Message, <span class="st">"Quote from: .+"</span>), <span class="co"># pull out the first "Quote from: ..." line in each message, .+ stops at the end of a line</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>         <span class="at">date =</span> <span class="fu">mdy</span>(<span class="fu">str_extract</span>(header, <span class="st">"[A-Z][a-z]+ </span><span class="sc">\\</span><span class="st">d{1,2}, </span><span class="sc">\\</span><span class="st">d{4}"</span>)), <span class="co"># find the date (capitalized month, 1–2 digit day, comma, 4-digit year)</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>         <span class="at">user =</span> <span class="fu">str_extract</span>(header, <span class="st">"(?&lt;=Quote from: ).+(?= </span><span class="sc">\\</span><span class="st">w+ [A-Z][a-z]+ </span><span class="sc">\\</span><span class="st">d{1,2}, </span><span class="sc">\\</span><span class="st">d{4})"</span>)) <span class="sc">|&gt;</span> <span class="co"># lookbehind (?&lt;=Quote from: ): start right after "Quote from: ", .+ will pull the characters that make up the username</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>            <span class="co"># lookahead (?= \\w+ [A-Z][a-z]+ \\d{1,2}, \\d{4}): stop just before WORD MONTH DAY YEAR. This is becaue the format for the forum replies goes: Quote from: USERNAME on DATE. </span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>        <span class="co">#So thus, we have extracted the username that Satoshi is replying to</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(date)) <span class="co">#exclude one case where there is no date</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">#this dataset contains NO-BREAK SPACES, so I replaced them with normal</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">#spaces to make it easier down the road</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Message =</span> <span class="fu">str_replace_all</span>(Message, <span class="st">"\u00a0"</span>, <span class="st">" "</span>),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>         <span class="co">#creates a new column, has_quote, marking whether the message was a</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>         <span class="co">#reply to someone else's post</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>         <span class="at">has_quote =</span> <span class="fu">str_detect</span>(Message, <span class="st">"Quote from:"</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">#isolate for replies</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>quotes <span class="ot">&lt;-</span> satoshi_clean <span class="sc">|&gt;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(has_quote) <span class="sc">|&gt;</span> <span class="co"># keep only the messages where Satoshi quotes someone</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># pull out the first "Quote from: ..." line in each message, .+ stops at</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="co"># the end of a line</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">header =</span> <span class="fu">str_extract</span>(Message, <span class="st">"Quote from: .+"</span>),</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>         <span class="co"># find the date (capitalized month, 1–2 digit day, comma, 4-digit</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>         <span class="co"># year)</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>         <span class="at">date =</span> <span class="fu">mdy</span>(<span class="fu">str_extract</span>(header, <span class="st">"[A-Z][a-z]+ </span><span class="sc">\\</span><span class="st">d{1,2}, </span><span class="sc">\\</span><span class="st">d{4}"</span>)),</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>         <span class="co"># lookbehind (?&lt;=Quote from: ): start right after "Quote from: ",</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>         <span class="co"># .+ will pull the characters that make up the username</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>         <span class="co"># lookahead (?= \\w+ [A-Z][a-z]+ \\d{1,2}, \\d{4}): stop just before</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>         <span class="co"># WORD MONTH DAY YEAR. This is because the format for the forum</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>         <span class="co"># replies goes: Quote from: USERNAME on DATE.</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>         <span class="co">#So thus, we have extracted the username that Satoshi is replying to</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>         <span class="at">user =</span> <span class="fu">str_extract</span>(</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>           header,</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>           <span class="st">"(?&lt;=Quote from: ).+(?= </span><span class="sc">\\</span><span class="st">w+ [A-Z][a-z]+ </span><span class="sc">\\</span><span class="st">d{1,2}, </span><span class="sc">\\</span><span class="st">d{4})"</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>         )) <span class="sc">|&gt;</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(date)) <span class="co">#exclude one case where there is no date</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><strong>Who Did Satoshi Reply To?</strong></p>
+<p>Out of all the 599 messages, 57 of them are empty, and 143 of them are replies that reference a previous post. Each reply starts with a header, such as the one in the table below:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># count all messages, the empty ones, and the replies</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>satoshi <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">total_messages =</span> <span class="fu">n</span>(),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">empty_messages =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(Message)),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">replies =</span> <span class="fu">sum</span>(<span class="fu">str_detect</span>(Message, <span class="st">"Quote from:"</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">total_messages</th>
+<th style="text-align: right;">empty_messages</th>
+<th style="text-align: right;">replies</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">599</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">143</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># show one raw reply header, the text the user and date come from</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>quotes <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(header) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Quote from: madhatter on December 09, 2009, 05:34:46 AM"</code></pre>
+</div>
+</div>
+</section>
+<section id="who-did-satoshi-reply-to" class="level2">
+<h2 class="anchored" data-anchor-id="who-did-satoshi-reply-to">Who Did Satoshi Reply To?</h2>
+<p>Looking at Satoshi’s replies can show us whether Satoshi worked with a small circle of early developers or whether he engaged with a wider community in the forum.</p>
 <p>This plot shows a bar for each user that Satoshi replied to at least 4 times, sorted from most replies to fewest replies. Everyone under 4 replies got grouped into “other”.</p>
-<p>knightmb (11), gavinandresen (9), jgarzik (8) and theymos (7) got the most replies. Gavin Andresen later became Bitcoin’s lead developer, and Jeff Garzik (jgarzik) became a core developer. Satoshi himself appears 4 times, because he sometimes quoted his own earlier posts. Other is by far the largest bar, with 80 replies spread across 64 users. This means Satoshi responded to a wide community rather than a few insiders.</p>
+<p>knightmb (11), gavinandresen (9), jgarzik (8) and theymos (7) got the most replies. Gavin Andresen later became Bitcoin’s lead developer, and Jeff Garzik (jgarzik) became a core developer. Satoshi himself appears 4 times, because he sometimes quoted his own earlier posts. Other is by far the largest bar, with 80 replies spread across 54 users. This means Satoshi responded to a wide community rather than a few insiders.</p>
 <p>Limitation: Only the first person quoted in each reply gets counted.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#now lets plot the number of replies per user</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>quotes <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># keep users with 4+ replies; lump everyone else into "Other"</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">user =</span> <span class="fu">fct_lump_min</span>(user, <span class="at">min =</span> <span class="dv">4</span>),</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>         <span class="co"># order the users from most to fewest replies</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">user =</span> <span class="fu">fct_infreq</span>(user),</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>         <span class="co"># move "Other" to the end so it doesn't sit with the top users</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">user =</span> <span class="fu">fct_relevel</span>(user, <span class="st">"Other"</span>, <span class="at">after =</span> <span class="cn">Inf</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># fct_rev() flips the order so the most-replied-to user is at the top</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">fct_rev</span>(user))) <span class="sc">+</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># geom_bar() counts the rows (replies) for each user</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">fill =</span> <span class="st">"#F7931A"</span>) <span class="sc">+</span> <span class="co">#bitcoin orange</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Who Satoshi Replied To Most Often on the Forum"</span>,</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"First user quoted in each reply; users with fewer than 4 replies grouped as </span><span class="sc">\"</span><span class="st">Other</span><span class="sc">\"</span><span class="st">"</span>,</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Number of replies"</span>, <span class="at">y =</span> <span class="st">"Forum username"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#now lets plot the number of replies per user</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>quotes <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># keep users with 4+ replies; lump everyone else into "Other"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">user =</span> <span class="fu">fct_lump_min</span>(user, <span class="at">min =</span> <span class="dv">4</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>         <span class="co"># order the users from most to fewest replies</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">user =</span> <span class="fu">fct_infreq</span>(user),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>         <span class="co"># move "Other" to the end so it doesn't sit with the top users</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">user =</span> <span class="fu">fct_relevel</span>(user, <span class="st">"Other"</span>, <span class="at">after =</span> <span class="cn">Inf</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># fct_rev() flips the order so the most-replied-to user is at the top</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">fct_rev</span>(user))) <span class="sc">+</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># geom_bar() counts the rows (replies) for each user</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">fill =</span> <span class="st">"#F7931A"</span>) <span class="sc">+</span> <span class="co">#bitcoin orange</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Who Satoshi Replied To Most Often on the Forum"</span>,</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"First user quoted in each reply; users with fewer than 4 replies grouped as </span><span class="sc">\"</span><span class="st">Other</span><span class="sc">\"</span><span class="st">"</span>,</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Number of replies"</span>, <span class="at">y =</span> <span class="st">"Forum username"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="satoshi_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-replies-by-user" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of the number of replies for each forum username. The Other bar is the longest at 80 replies, followed by knightmb (11), gavinandresen (9), jgarzik (8) and theymos (7).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-replies-by-user-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="satoshi_files/figure-html/fig-replies-by-user-1.png" class="img-fluid figure-img" alt="Horizontal bar chart of the number of replies for each forum username. The Other bar is the longest at 80 replies, followed by knightmb (11), gavinandresen (9), jgarzik (8) and theymos (7)." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-replies-by-user-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Most of Satoshi’s replies were to people that he only replied to less than 4 times.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>When Was Satoshi Most Active?</strong></p>
+</section>
+<section id="when-was-satoshi-most-active" class="level2">
+<h2 class="anchored" data-anchor-id="when-was-satoshi-most-active">When Was Satoshi Most Active?</h2>
+<p>Knowing when Satoshi was most active shows how Satoshi’s involvement changed as Bitcoin transformed from a small project to something larger.</p>
 <p>This plot shows the number of replies per month, from December ’09 to December ’10. The peak is July (31) and August 2010 (42). March–April 2010 has no replies, and the data stops in December 2010.</p>
 <p>This peak lines up with Bitcoin’s first big wave of public attention, following a Slashdot article posted July 2010. December 2010 is when Satoshi made his last forum post.</p>
 <p>Limitation: the dates belong to the posts Satoshi replied to, not the reply itself.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#now, lets plot the replies over time, by month</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>quotes <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># round each date down to the first day of its month</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">month =</span> <span class="fu">floor_date</span>(date, <span class="st">"month"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># count how many replies fall in each month</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(month) <span class="sc">|&gt;</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> month, <span class="at">y =</span> n)) <span class="sc">+</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># geom_col() uses the counts we already calculated as bar heights</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#F7931A"</span>) <span class="sc">+</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># label the x-axis every 2 months as "Mon YYYY"</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_labels =</span> <span class="st">"%b %Y"</span>, <span class="at">date_breaks =</span> <span class="st">"2 months"</span>) <span class="sc">+</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"When Were the Posts Satoshi Replied To Written?"</span>,</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Based on the date of the first quoted post in each reply"</span>,</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Month"</span>, <span class="at">y =</span> <span class="st">"Number of replies"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#now, lets plot the replies over time, by month</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>quotes <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># round each date down to the first day of its month</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">month =</span> <span class="fu">floor_date</span>(date, <span class="st">"month"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># count how many replies fall in each month</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(month) <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> month, <span class="at">y =</span> n)) <span class="sc">+</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># geom_col() uses the counts we already calculated as bar heights</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#F7931A"</span>) <span class="sc">+</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># label the x-axis every 2 months as "Mon YYYY"</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_labels =</span> <span class="st">"%b %Y"</span>, <span class="at">date_breaks =</span> <span class="st">"2 months"</span>) <span class="sc">+</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"When Were the Posts Satoshi Replied To Written?"</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Based on the date of the first quoted post in each reply"</span>,</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Month"</span>, <span class="at">y =</span> <span class="st">"Number of replies"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="satoshi_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-replies-by-month" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bar chart of the number of replies in each month from December 2009 to December 2010. The tallest bars are July 2010 (31) and August 2010 (42), and there are no bars for March and April 2010.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-replies-by-month-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="satoshi_files/figure-html/fig-replies-by-month-1.png" class="img-fluid figure-img" alt="Bar chart of the number of replies in each month from December 2009 to December 2010. The tallest bars are July 2010 (31) and August 2010 (42), and there are no bars for March and April 2010." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-replies-by-month-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Replies peaked in July and August 2010
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Wrzecionek, L. (2024). “Satoshi Nakamato Messages.” Kaggle dataset. <a href="https://www.kaggle.com/datasets/leandrowrzecionek/satoshi-nakamato-messages" class="uri">https://www.kaggle.com/datasets/leandrowrzecionek/satoshi-nakamato-messages</a></li>
+<li>Satoshi Nakamoto Institute. “Forum Posts.” Archive of Satoshi Nakamoto’s posts on the P2P Foundation and BitcoinTalk forums, 2009 to 2010. <a href="https://satoshi.nakamotoinstitute.org/posts/" class="uri">https://satoshi.nakamotoinstitute.org/posts/</a></li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

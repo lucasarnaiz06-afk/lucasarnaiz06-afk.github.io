@@ -10,15 +10,19 @@ execute:
   message: false
 ---
 
-**Introduction**
+## Introduction
 
-For this project, I decided to look at vehicle stops in four different California cities: Oakland, San Jose, San Francisco, and San Diego. The question I want to answer is whether drivers of different races get searched at different rates after being pulled over, and how often those searches actually find contraband. That second part is called the hit rate, which is the percent of searches where police find contraband (such as drugs, weapons, and more). If a racial group is searched a lot more often but police find contraband on them less often, that would suggest that officers have a lower bar of suspicion to search that racial group. This is inspired by the "outcome test" idea used by Pierson et al. (2020).
+The Standford Open Policing Project is a Stanford research project that collects data from police traffic stops across the US, standardizes them, and publishes them. Pierson et al. (2020) is the paper that describes the project and its data.
+
+I decided to look at vehicle stops in four different California cities: Oakland, San Jose, San Francisco, and San Diego. The question I want to answer is whether drivers of different races get searched at different rates after being pulled over, and how often those searches actually find contraband. That second part is called the hit rate, which is the percent of searches where police find contraband (such as drugs, weapons, and more). If a racial group is searched a lot more often but police find contraband on them less often, that would suggest that officers have a lower bar of suspicion to search that racial group. This is inspired by the "outcome test" idea used by Pierson et al. (2020).
 
 ```{r}
 library(tidyverse)
 
+# turn off TLS certificate verification for this database connection
 Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
 
+# host, user and password come from environment variables so they are not written in the code
 con_traffic <- DBI::dbConnect(
   RMariaDB::MariaDB(),
   dbname = "traffic",
@@ -29,21 +33,27 @@ con_traffic <- DBI::dbConnect(
 )
 ```
 
-**The Data**
+## The Data
 
 In the database, each city has its own table. So I wrote one query per city and combined them with UNION ALL. I decided to only keep vehicle stops, because San Jose includes pedestrian stops while the other cities do not. In Oakland, they only started recording whether contraband was found in 2016, so for Oakland I decided to only use stops from 2016 and on. The table below shows the number of stops and searches that are left in each city after the filters. 
 
 ```{sql}
 --| connection: con_traffic
+--| label: tbl-city-summary
+--| tbl-cap: "Vehicle stops and searches in each city"
 
+-- I used one SELECT per city table, each giving me the date range, stops, searches, and percent searched
+-- Oakland only started recording whether contraband was found starting in 2016, so I filtered for that
 SELECT 'Oakland' AS city, MIN(date) AS first_stop, MAX(date) AS last_stop,
        COUNT(*) AS stops, SUM(search_conducted) AS searches,
        ROUND(100 * AVG(search_conducted), 1) AS pct_searched
 FROM ca_oakland_2020_04_01
 WHERE type = 'vehicular' AND date >= '2016-01-01'
 
+-- UNION ALL combines each of the datasets from each city
 UNION ALL
 
+-- drop San Jose stops where it is missing whether a search was conducted
 SELECT 'San Jose' AS city, MIN(date) AS first_stop, MAX(date) AS last_stop,
        COUNT(*) AS stops, SUM(search_conducted) AS searches,
        ROUND(100 * AVG(search_conducted), 1) AS pct_searched
@@ -71,14 +81,18 @@ ORDER BY stops DESC;
 
 San Francisco is the city with the most stops because its data covers almost ten years, while Oakland covers only two years after filtering. Oakland stands out to me because 29% of drivers stopped get searched, compared to around 4 to 6% in San Francisco and San Diego. Since the data for each city covers different years, I decided to compare groups within each city rather than comparing the cities to each other directly.
 
-**Search Rates and Hit Rates by Race**
+## Search Rates and Hit Rates by Race
 
-This next query does the main part of my analysis. It uses the same idea as my first query, but now it groups by race within each city. For each group, it finds the search rate (percentage of stops that led to a search) and also the hit rate (the percentage of searches that found contraband). I decided to keep the four largest race groups (black, hispanic, white, and asian/pacific islander), and leave out the stops where race was "other" or missing. 
+This next query does the main part of my analysis. It uses the same idea as my first query, but now it groups by race within each city. For each group, it finds the search rate (percentage of stops that led to a search) and also the hit rate (the percentage of searches that found contraband). I decided to keep the four largest race groups (Black, Hispanic, White, and Asian/Pacific Islander), and leave out the stops where race was "other" or missing. 
 
 ```{sql}
 --| connection: con_traffic
 --| output.var: "race_rates"
 
+-- one SELECT per city again, grouped by race and keeping top 4 results
+-- search_pct is the average of search_conducted (0 or 1) times 100, which is the percentage of searches (search rate)
+-- hit_pct is contraband found divided by searches times 100, so the hit rate
+-- same  filter for Oakland as earlier
 SELECT 'Oakland' AS city, subject_race,
        100 * AVG(search_conducted) AS search_pct,
        100 * SUM(contraband_found) / SUM(search_conducted) AS hit_pct
@@ -121,6 +135,12 @@ ORDER BY city, subject_race;
 ```
 
 ```{r}
+#| label: fig-search-rate
+#| fig-cap: "In every city, Black and Hispanic drivers were searched more often after being stopped than White and Asian/Pacific Islander drivers."
+#| fig-alt: "Grouped bar chart with city on the x-axis and search rate as a percent of stops on the y-axis, one bar per driver race. Black and Hispanic bars are taller than White and Asian/Pacific Islander bars in every city. In Oakland the bar for Black drivers is about 36%, versus about 13% for White drivers. In San Francisco about 15.5% of stops of Black drivers led to a search versus about 3% for White drivers. In San Jose the Black and Hispanic bars are about equal, around 24%."
+# capitalize the race names so the legends match the text
+race_rates <- race_rates |> mutate(subject_race = str_to_title(subject_race))
+
 ggplot(race_rates, aes(x = city, y = search_pct, fill = subject_race)) +
   geom_col(position = "dodge") +
   labs(
@@ -131,30 +151,34 @@ ggplot(race_rates, aes(x = city, y = search_pct, fill = subject_race)) +
   )
 ```
 
-In each city, Black and Hispanic drivers are searched more often than White and Asian/Pacific Islander drivers. In three of the four cities, Black drivers were searched the most. In San Francisco, the gap is the largest, with about 15.5% of stops of black drivers ending in a search compared to about 3% for White drivers. That means Black drivers are searched after being pulled over about 5 times as often as white drivers. In Oakland, about 36% of Black drivers stopped led to a search, which was about 3 times the rate for White drivers (about 13%). San Jose was unique, where Hispanic drivers were searched at about the same rate as Black drivers (around 24%). 
+In each city, Black and Hispanic drivers are searched more often than White and Asian/Pacific Islander drivers. In three of the four cities, Black drivers were searched the most. In San Francisco, the gap is the largest, with about 15.5% of stops of Black drivers ending in a search compared to about 3% for White drivers. That means Black drivers are searched after being pulled over about 5 times as often as White drivers. In Oakland, about 36% of Black drivers stopped led to a search, which was about 3 times the rate for White drivers (about 13%). San Jose was unique, where Hispanic drivers were searched at about the same rate as Black drivers (around 24%). 
 
 ```{r}
+#| label: fig-hit-rate
+#| fig-cap: "In every city, searches of White drivers found contraband more often than searches of Black or Hispanic drivers."
+#| fig-alt: "Grouped bar chart with city on the x-axis and hit rate as a percent of searches on the y-axis, one bar per driver race. The White bar is taller than the Black and Hispanic bars in every city. In San Francisco, White drivers have a hit rate of about 24% versus about 9% for Black drivers, and Asian/Pacific Islander drivers have the highest bar. San Jose and San Diego bars are all low, around 7% to 12%. Asian/Pacific Islander drivers have the lowest bar in Oakland and San Jose."
 ggplot(race_rates, aes(x = city, y = hit_pct, fill = subject_race)) +
   geom_col(position = "dodge") +
   labs(
     title = "Percent of searches that found contraband (hit rate)",
     x = "City",
-    y = "Hit rate",
+    y = "Hit rate (% of searches)",
     fill = "Driver race"
   )
 ```
 
-This plot shows that in every city, White drivers had a higher hit rate than Black or Hispanic drivers. San Francisco is a clear example. In SF, White drivers had about a 24% hit rate, compared to Black driveres with about 9%. Recall that in SF, Black drivers were searched about 5 times as often as White drivers. San Jose and San Diego had low hit rates for about everybody (~7%-12%), but White drivers still did come out a little higher than Black and Hispanic drivers. Asian/Pacific Islander drivers don't follow one pattern, since they have the highest hit rate in San Francisco, but in Okland and San Jose they have the lowest hit rate.
+This plot shows that in every city, White drivers had a higher hit rate than Black or Hispanic drivers. San Francisco is a clear example. In SF, White drivers had about a 24% hit rate, compared to Black drivers with about 9%. Recall that in SF, Black drivers were searched about 5 times as often as White drivers. San Jose and San Diego had low hit rates for about everybody (~7%-12%), but White drivers still did come out a little higher than Black and Hispanic drivers. Asian/Pacific Islander drivers don't follow one pattern, since they have the highest hit rate in San Francisco, but in Oakland and San Jose they have the lowest hit rate.
 
 ```{r}
+# close the database connection now that the queries are done
 DBI::dbDisconnect(con_traffic)
 ```
 
-**Conclusion**
+## Conclusion
 
 All in all, I used SQL to combine four California cities to compare how often drivers of each race were searched, and how often those searches were hits. In every city, Black and Hispanic drivers were searched more often than White drivers. However, those searches of White drivers were more likely to be hits. This suggests that police in these four cities needed less evidence to search Black and Hispanic drivers, which matches with the findings of Pierson et al. (2020). One thing important to keep in mind is that the cities cover different years, and the reasons for search are not known.
 
-**References**
+## References
 
 Pierson, Emma, Camelia Simoiu, Jan Overgoor, Sam Corbett-Davies, Daniel Jenson, Amy Shoemaker, Vignesh Ramachandran, et al. 2020. "A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States." *Nature Human Behaviour*, 1–10. <https://doi.org/10.1038/s41562-020-0858-1>
 

@@ -10,21 +10,39 @@ execute:
   message: false
 ---
 
-**Introduction**
+## Introduction
+
 This analysis explores the Coffee Ratings dataset from TidyTuesday. The Coffee Ratings dataset contains reviews and scores of different coffees from around the world. 
 
-**Data Sources:**
-- [TidyTuesday Coffee Ratings](https://github.com/rfordatascience/tidytuesday/blob/master/data/2020/2020-07-07/readme.md)
-- Original Data: [Coffee Quality Institute (CQI)](https://database.coffeeinstitute.org/) via James LeDoux.
+## Data Sources
 
-**Analysis**
+The data comes from TidyTuesday, which republished reviews originally collected by the Coffee Quality Institute and scraped by James LeDoux; full citations are in the References section at the end of this page.
+
+## Analysis
 
 ```{r}
 library(tidyverse)
 
 # Load data
 coffee_ratings <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-07-07/coffee_ratings.csv')
+```
 
+The dataset has 1,339 coffees and 43 columns. The table below shows the country of origin, its overall score out of 100, the species, and how the beans were processed.
+
+```{r}
+#| label: tbl-coffee-first-look
+#| tbl-cap: "The first six rows of the coffee ratings data, showing the columns used on this page."
+# show a few rows of the columns used here
+coffee_ratings |>
+  select(country_of_origin, total_cup_points, species, processing_method) |>
+  head(6) |>
+  knitr::kable()
+```
+
+```{r}
+#| label: fig-coffee-countries
+#| fig-cap: "Mexico, Colombia and Guatemala have the most coffee ratings"
+#| fig-alt: "Horizontal bar chart of the 10 countries with the most coffee ratings. Mexico has the most with 236, followed by Colombia (183) and Guatemala (181)."
 # find the top countries by counting them
 coffee_counts <- coffee_ratings |> 
   group_by(country_of_origin) |> 
@@ -32,7 +50,8 @@ coffee_counts <- coffee_ratings |>
   arrange(desc(total)) |> 
   head(10)
 
-ggplot(data = coffee_counts, aes(x = country_of_origin, y = total)) +
+# order bars by count so the largest is on top
+ggplot(data = coffee_counts, aes(x = fct_reorder(country_of_origin, total), y = total)) +
   geom_col() +
   coord_flip() + 
   labs(
@@ -41,3 +60,12 @@ ggplot(data = coffee_counts, aes(x = country_of_origin, y = total)) +
     y = "Number of Ratings"
   )
 ```
+
+Mexico has the most ratings with 236.
+The top 10 countries make up about 80% of all the ratings. 
+
+## References
+
+Data Science Learning Community (2024). *Tidy Tuesday: A weekly social data project*. "Coffee ratings" dataset, 2020-07-07. <https://github.com/rfordatascience/tidytuesday/blob/master/data/2020/2020-07-07/readme.md>
+
+LeDoux, J. (2018). *coffee-quality-database*. GitHub. Reviews collected from the Coffee Quality Institute's review pages (<https://database.coffeeinstitute.org/>) in January 2018. <https://github.com/jldbc/coffee-quality-database>

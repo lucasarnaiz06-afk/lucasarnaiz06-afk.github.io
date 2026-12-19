@@ -1,7 +1,7 @@
 ---
 title: "Satoshi Nakamoto Text Analysis"
 description: |
-  Analysis of Satoshi Nakamoto's forum posts and emails
+  Analysis of Satoshi Nakamoto's forum posts
 author: "Lucas Arnaiz"
 date: "2026-10-14"
 format: html
@@ -10,15 +10,17 @@ execute:
   message: false
 ---
 
-**Introduction**
-This analysis explores the text that Satoshi Nakamoto, the creator of Bitcoin, left behind on forums and through emails.
+## Introduction
 
-**Data Sources:**
+This analysis explores the text that Satoshi Nakamoto, the creator of Bitcoin, left behind on forums.
+
+## Data Sources
+
 This dataset contains a collection of messages attributed to Satoshi Nakamoto, the pseudonymous creator of Bitcoin. Sourced from Bitcoin Forum. This dataset provides insights into the thoughts, technical discussions, and philosophies of one of the most enigmatic figures in modern finance and cryptography.
-- [Kaggle Dataset](https://www.kaggle.com/datasets/leandrowrzecionek/satoshi-nakamato-messages) via Leandro Wrzecionek
-- Original source: Satoshi Nakamoto's posts on the Bitcoin Forum (BitcoinTalk), archived by the [Satoshi Nakamoto Institute](https://satoshi.nakamotoinstitute.org/posts/)
 
-**Analysis**
+Full citations for the dataset and the original forum posts are listed in the References section at the end of this page.
+
+## Analysis
 
 ```{r}
 library(tidyverse)
@@ -28,29 +30,67 @@ satoshi <- read_csv("data/satoshi_messages.csv") #load the data
 #clean the data
 satoshi_clean <- satoshi |>
   filter(!is.na(Message)) |>
-  mutate(Message = str_replace_all(Message, "\u00a0", " "), #this dataset contains NO-BREAK SPACES, so I replaced them with normal spaces to make it easier down the road
-         has_quote = str_detect(Message, "Quote from:")) #creates a new column, has_quote, marking whether the message was a reply to someone else's post
+  #this dataset contains NO-BREAK SPACES, so I replaced them with normal
+  #spaces to make it easier down the road
+  mutate(Message = str_replace_all(Message, "\u00a0", " "),
+         #creates a new column, has_quote, marking whether the message was a
+         #reply to someone else's post
+         has_quote = str_detect(Message, "Quote from:"))
 
 #isolate for replies
 quotes <- satoshi_clean |>
   filter(has_quote) |> # keep only the messages where Satoshi quotes someone
-  mutate(header = str_extract(Message, "Quote from: .+"), # pull out the first "Quote from: ..." line in each message, .+ stops at the end of a line
-         date = mdy(str_extract(header, "[A-Z][a-z]+ \\d{1,2}, \\d{4}")), # find the date (capitalized month, 1–2 digit day, comma, 4-digit year)
-         user = str_extract(header, "(?<=Quote from: ).+(?= \\w+ [A-Z][a-z]+ \\d{1,2}, \\d{4})")) |> # lookbehind (?<=Quote from: ): start right after "Quote from: ", .+ will pull the characters that make up the username
-            # lookahead (?= \\w+ [A-Z][a-z]+ \\d{1,2}, \\d{4}): stop just before WORD MONTH DAY YEAR. This is becaue the format for the forum replies goes: Quote from: USERNAME on DATE. 
-        #So thus, we have extracted the username that Satoshi is replying to
+  # pull out the first "Quote from: ..." line in each message, .+ stops at
+  # the end of a line
+  mutate(header = str_extract(Message, "Quote from: .+"),
+         # find the date (capitalized month, 1–2 digit day, comma, 4-digit
+         # year)
+         date = mdy(str_extract(header, "[A-Z][a-z]+ \\d{1,2}, \\d{4}")),
+         # lookbehind (?<=Quote from: ): start right after "Quote from: ",
+         # .+ will pull the characters that make up the username
+         # lookahead (?= \\w+ [A-Z][a-z]+ \\d{1,2}, \\d{4}): stop just before
+         # WORD MONTH DAY YEAR. This is because the format for the forum
+         # replies goes: Quote from: USERNAME on DATE.
+         #So thus, we have extracted the username that Satoshi is replying to
+         user = str_extract(
+           header,
+           "(?<=Quote from: ).+(?= \\w+ [A-Z][a-z]+ \\d{1,2}, \\d{4})"
+         )) |>
   filter(!is.na(date)) #exclude one case where there is no date
 ```
 
-**Who Did Satoshi Reply To?**
+Out of all the 599 messages, 57 of them are empty, and 143 of them are replies that reference a previous post. Each reply starts with a header, such as the one in the table below:
+
+```{r}
+# count all messages, the empty ones, and the replies
+satoshi |>
+  summarize(total_messages = n(),
+            empty_messages = sum(is.na(Message)),
+            replies = sum(str_detect(Message, "Quote from:"), na.rm = TRUE)) |>
+  knitr::kable()
+```
+
+```{r}
+# show one raw reply header, the text the user and date come from
+quotes |>
+  pull(header) |>
+  head(1)
+```
+
+## Who Did Satoshi Reply To?
+
+Looking at Satoshi's replies can show us whether Satoshi worked with a small circle of early developers or whether he engaged with a wider community in the forum.
 
 This plot shows a bar for each user that Satoshi replied to at least 4 times, sorted from most replies to fewest replies. Everyone under 4 replies got grouped into "other". 
 
-knightmb (11), gavinandresen (9), jgarzik (8) and theymos (7) got the most replies. Gavin Andresen later became Bitcoin’s lead developer, and Jeff Garzik (jgarzik) became a core developer. Satoshi himself appears 4 times, because he sometimes quoted his own earlier posts. Other is by far the largest bar, with 80 replies spread across 64 users. This means Satoshi responded to a wide community rather than a few insiders. 
+knightmb (11), gavinandresen (9), jgarzik (8) and theymos (7) got the most replies. Gavin Andresen later became Bitcoin’s lead developer, and Jeff Garzik (jgarzik) became a core developer. Satoshi himself appears 4 times, because he sometimes quoted his own earlier posts. Other is by far the largest bar, with 80 replies spread across 54 users. This means Satoshi responded to a wide community rather than a few insiders. 
 
 Limitation: Only the first person quoted in each reply gets counted. 
 
 ```{r}
+#| label: fig-replies-by-user
+#| fig-cap: "Most of Satoshi's replies were to people that he only replied to less than 4 times. "
+#| fig-alt: "Horizontal bar chart of the number of replies for each forum username. The Other bar is the longest at 80 replies, followed by knightmb (11), gavinandresen (9), jgarzik (8) and theymos (7)."
 #now lets plot the number of replies per user
 quotes |>
   # keep users with 4+ replies; lump everyone else into "Other"
@@ -68,7 +108,10 @@ quotes |>
        x = "Number of replies", y = "Forum username")
 ```
 
-**When Was Satoshi Most Active?**
+## When Was Satoshi Most Active?
+
+Knowing when Satoshi was most active shows how Satoshi's involvement
+changed as Bitcoin transformed from a small project to something larger. 
 
 This plot shows the number of replies per month, from December '09 to December '10. The peak is July (31) and August 2010 (42). March–April 2010 has no replies, and the data stops in December 2010.
 
@@ -77,6 +120,9 @@ This peak lines up with Bitcoin’s first big wave of public attention, followin
 Limitation: the dates belong to the posts Satoshi replied to, not the reply itself. 
 
 ```{r}
+#| label: fig-replies-by-month
+#| fig-cap: "Replies peaked in July and August 2010"
+#| fig-alt: "Bar chart of the number of replies in each month from December 2009 to December 2010. The tallest bars are July 2010 (31) and August 2010 (42), and there are no bars for March and April 2010."
 #now, lets plot the replies over time, by month
 quotes |>
   # round each date down to the first day of its month
@@ -92,3 +138,8 @@ quotes |>
        subtitle = "Based on the date of the first quoted post in each reply",
        x = "Month", y = "Number of replies")
 ```
+
+## References
+
+- Wrzecionek, L. (2024). "Satoshi Nakamato Messages." Kaggle dataset. <https://www.kaggle.com/datasets/leandrowrzecionek/satoshi-nakamato-messages>
+- Satoshi Nakamoto Institute. "Forum Posts." Archive of Satoshi Nakamoto's posts on the P2P Foundation and BitcoinTalk forums, 2009 to 2010. <https://satoshi.nakamotoinstitute.org/posts/>

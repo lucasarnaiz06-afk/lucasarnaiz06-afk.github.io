@@ -1,6 +1,7 @@
 ---
 title: "Lucas Arnaiz"
 image: me.png
+image-alt: "Photo of Lucas Arnaiz standing on a city street"
 about:
     template: jolla
     links:
@@ -12,6 +13,6 @@ about:
           target: _blank 
 ---
 
-Hey there! I'm Lucas Arnaiz, a sophomore at Pomona college pursuing a double major in math and computer science. In my free time, I like to surf, snowboard, play games with my friends, listen to music, read, and watch movies. I love math and am a very naturally curious person. 
+Hey there! I'm Lucas Arnaiz, a sophomore at Pomona College pursuing a double major in math and computer science. In my free time, I like to surf, snowboard, play games with my friends, listen to music, read, and watch movies. I love math and am a very naturally curious person. 
 
 [Link to this website's github repo](https://github.com/lucasarnaiz06-afk/lucasarnaiz06-afk.github.io)

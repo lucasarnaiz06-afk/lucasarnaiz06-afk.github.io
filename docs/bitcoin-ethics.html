@@ -277,10 +277,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-viz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Data Viz</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Projects</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-viz">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-projects">    
         <li>
     <a class="dropdown-item" href="./coffee.html">
  <span class="dropdown-text">Coffee Ratings</span></a>
@@ -301,11 +301,15 @@ ul.task-list li input[type="checkbox"] {
   </li>
   <li class="nav-item">
     <a class="nav-link active" href="./bitcoin-ethics.html" aria-current="page"> 
-<span class="menu-text">Data Ethics</span></a>
+<span class="menu-text">Bitcoin Surveillance Ethics</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./traffic.html"> 
 <span class="menu-text">Traffic Stops</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./slides.html"> 
+<span class="menu-text">Traffic Stops Slides</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -320,11 +324,36 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-scenario" id="toc-the-scenario" class="nav-link active" data-scroll-target="#the-scenario">The Scenario</a>
+  <ul class="collapse">
+  <li><a href="#the-data-science-part" id="toc-the-data-science-part" class="nav-link" data-scroll-target="#the-data-science-part">The data science part</a></li>
+  <li><a href="#the-ethical-dilemma" id="toc-the-ethical-dilemma" class="nav-link" data-scroll-target="#the-ethical-dilemma">The ethical dilemma</a></li>
+  </ul></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  <li><a href="#ethical-issues" id="toc-ethical-issues" class="nav-link" data-scroll-target="#ethical-issues">Ethical Issues</a>
+  <ul class="collapse">
+  <li><a href="#consent" id="toc-consent" class="nav-link" data-scroll-target="#consent">Consent</a></li>
+  <li><a href="#is-the-data-identifiable" id="toc-is-the-data-identifiable" class="nav-link" data-scroll-target="#is-the-data-identifiable">Is the data identifiable?</a></li>
+  <li><a href="#is-the-data-used-in-unintended-ways" id="toc-is-the-data-used-in-unintended-ways" class="nav-link" data-scroll-target="#is-the-data-used-in-unintended-ways">Is the data used in unintended ways?</a></li>
+  <li><a href="#inviting-criticism-and-discussing-errors" id="toc-inviting-criticism-and-discussing-errors" class="nav-link" data-scroll-target="#inviting-criticism-and-discussing-errors">Inviting criticism and discussing errors</a></li>
+  </ul></li>
+  <li><a href="#why-does-it-matter" id="toc-why-does-it-matter" class="nav-link" data-scroll-target="#why-does-it-matter">Why Does it Matter?</a>
+  <ul class="collapse">
+  <li><a href="#who-benefits" id="toc-who-benefits" class="nav-link" data-scroll-target="#who-benefits">Who benefits?</a></li>
+  <li><a href="#who-is-harmed" id="toc-who-is-harmed" class="nav-link" data-scroll-target="#who-is-harmed">Who is harmed?</a></li>
+  <li><a href="#profit-surveillance-or-power" id="toc-profit-surveillance-or-power" class="nav-link" data-scroll-target="#profit-surveillance-or-power">Profit, surveillance or power?</a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content column-page" id="quarto-document-content" tabindex="-1">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -339,7 +368,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 
-<div class="quarto-title-meta column-page">
+<div class="quarto-title-meta column-page-left">
 
     <div>
     <div class="quarto-title-meta-heading">Author</div>
@@ -363,43 +392,72 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>The Scenario</strong></p>
-<p>Bitcoin is a digital currency created by Satoshi Nakamoto in 2008. Every Bitcoin transaction is stored on a public database called the blockchain, which anybody can download. On the blockchain, you can’t directly see who is conducting the transations. Instead, you see addresses, which are long strings that connected to real people’s wallets. Because of this, many people think of Bitcoin as anonymous.</p>
-<p><strong>The data science part:</strong></p>
-<p>Independant researchers, and later companies like Chainalysis, utilize powerful algorithms to group addresses together, where one person likely controls all of the grouped addresses. Then, they only need to link one of the grouped addresses to a real person’s identity, which can be done through crypto exchanges that require identification. Once that is done, the entire group of addresses are identified. Companies like Chainalysis sell this tracking technology to government agencies like the U.S. Department of Justice (Schwartz, 2024).</p>
-<p><strong>The ethical dilemma:</strong></p>
+<section id="the-scenario" class="level2">
+<h2 class="anchored" data-anchor-id="the-scenario">The Scenario</h2>
+<p>Bitcoin is a digital currency created by Satoshi Nakamoto in 2008. Every Bitcoin transaction is stored on a public database called the blockchain, which anybody can download. On the blockchain, you can’t directly see who is conducting the transactions. Instead, you see addresses, which are long strings that are connected to real people’s wallets. Because of this, many people think of Bitcoin as anonymous.</p>
+<section id="the-data-science-part" class="level3">
+<h3 class="anchored" data-anchor-id="the-data-science-part">The data science part</h3>
+<p>Independent researchers, and later companies like Chainalysis, utilize powerful algorithms to group addresses together, where one person likely controls all of the grouped addresses. Then, they only need to link one of the grouped addresses to a real person’s identity, which can be done through crypto exchanges that require identification. Once that is done, the entire group of addresses are identified. Companies like Chainalysis sell this tracking technology to government agencies like the U.S. Department of Justice (Schwartz, 2024).</p>
+</section>
+<section id="the-ethical-dilemma" class="level3">
+<h3 class="anchored" data-anchor-id="the-ethical-dilemma">The ethical dilemma</h3>
 <p>This tracking technology helps the government catch criminals who use Bitcoin to move their money, but it can also be used to track anybody who has ever used Bitcoin. This technology can make mistakes and link the wrong person to an address, and courts now use this technology as evidence. Is it okay to de-anonymize a public dataset? Who should have that power?</p>
-<p><strong>Sources</strong></p>
+</section>
+</section>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
 <ul>
 <li><strong>Nakamoto (2008):</strong> the original Bitcoin paper. It describes the privacy that Bitcoin users were promised.</li>
 <li><strong>Meiklejohn et al.&nbsp;(2013):</strong> a research paper that invented and tested the algorithms for grouping Bitcoin addresses.</li>
 <li><strong>Schwartz (2024):</strong> a Fortune article about a court case where Chainalysis’s methods were challenged.</li>
 </ul>
-<p><strong>Ethical Issues</strong></p>
-<p><strong>1. Consent</strong></p>
+</section>
+<section id="ethical-issues" class="level2">
+<h2 class="anchored" data-anchor-id="ethical-issues">Ethical Issues</h2>
+<section id="consent" class="level3">
+<h3 class="anchored" data-anchor-id="consent">Consent</h3>
 <p>Informed consent means that people know how their data will be used and agree to it. Bitcoin users never specifically agreed to have their transactions grouped and linked to them, and the original Bitcoin paper actually told users that their privacy would be protected “by keeping public keys (addresses) anonymous” (Nakamoto, 2008). The researchers did not ask for permission either, instead they made purchases from exchanges, gambling sites, and other services to label addresses (Meiklejohn et al., 2013). One could argue that consent isn’t needed because the data is public, but agreeing that your transactions are visible is different from agreeing that they can be linked back to you.</p>
-<p><strong>2. Is the data identifiable?</strong></p>
-<p>The blockchain stores no names, so it appears anonymous, but in reality it isn’t. Even Nakamoto warned that if one address is linked to its owner, “linking could reveal other transactions that belonged to the same owner” (Nakamoto, 2008). If two addresses are used together in one transaction, they likely belong to the same person. By labelling just 1,070 addresses from their own purchases, Meiklejohn et al.&nbsp;(2013) identified groups that spanned over 1.8 million addresses. Since the blockchain data is permanent, a transaction from years ago can still be traced today, so anonymity is never garunteed.</p>
-<p><strong>3. Is the data used in unintended ways?</strong></p>
-<p>The blockchain is public by design, it is used so that everybody can check that nobody spends the same coin twice. It was not made to be a tracking tool. Regardless, Meiklejohn et al.&nbsp;(2013) wrote that an “agency with subpeona power” could use their methods to see who is paying who. That is currently what is happening. Chainalysis is an “industry standard tool” for law enforcement (Schwartz, 2024). Catching criminals is a fair goal, but it is not what people expected when they used Bitcoin.</p>
-<p><strong>4. Manifesto #10: inviting criticism and discussing errors</strong></p>
+</section>
+<section id="is-the-data-identifiable" class="level3">
+<h3 class="anchored" data-anchor-id="is-the-data-identifiable">Is the data identifiable?</h3>
+<p>The blockchain stores no names, so it appears anonymous, but in reality it isn’t. Even Nakamoto warned that if one address is linked to its owner, “linking could reveal other transactions that belonged to the same owner” (Nakamoto, 2008). If two addresses are used together in one transaction, they likely belong to the same person. By labelling just 1,070 addresses from their own purchases, Meiklejohn et al.&nbsp;(2013) identified groups that spanned over 1.8 million addresses. Since the blockchain data is permanent, a transaction from years ago can still be traced today, so anonymity is never guaranteed.</p>
+</section>
+<section id="is-the-data-used-in-unintended-ways" class="level3">
+<h3 class="anchored" data-anchor-id="is-the-data-used-in-unintended-ways">Is the data used in unintended ways?</h3>
+<p>The blockchain is public by design, it is used so that everybody can check that nobody spends the same coin twice. It was not made to be a tracking tool. Regardless, Meiklejohn et al.&nbsp;(2013) wrote that an “agency with subpoena power” could use their methods to see who is paying who. That is currently what is happening. Chainalysis is an “industry standard tool” for law enforcement (Schwartz, 2024). Catching criminals is a fair goal, but it is not what people expected when they used Bitcoin.</p>
+</section>
+<section id="inviting-criticism-and-discussing-errors" class="level3">
+<h3 class="anchored" data-anchor-id="inviting-criticism-and-discussing-errors">Inviting criticism and discussing errors</h3>
 <p>The <a href="https://datapractices.org/manifesto/">Data Values and Principles manifesto</a> says that data teams should invite fair criticism and openly discuss errors. To their credit, the researchers did this well. Meiklejohn et al.&nbsp;(2013) admitted one of their methods was “significantly less safe,” and they properly reported its mistakes.</p>
-<p>On the other hand, Chainalysis has been much less open. In the Bitcoin Fog court case, their analysis was used to connect a man named Roman Sterlingov to a money laundering service. An expert brought in for the defense said that Chanalysis’s results were “unverifiable” and said that no outside group sets standards for these companies. Regardless, the judge still accepted the evidence, and Sterlingoc was convicted in March 2024 (Schwartz, 2024). The issue is that a private tool that outsiders cannot easily verify helped send somebody to prison.</p>
-<p><strong>Why Does it Matter?</strong></p>
+<p>On the other hand, Chainalysis has been much less open. In the Bitcoin Fog court case, their analysis was used to connect a man named Roman Sterlingov to a money laundering service. An expert brought in for the defense said that Chainalysis’s results were “unverifiable” and said that no outside group sets standards for these companies. Regardless, the judge still accepted the evidence, and Sterlingov was convicted in March 2024 (Schwartz, 2024). The issue is that a private tool that outsiders cannot easily verify helped send somebody to prison.</p>
+<p>The difference that is important here is between a method itself, and a company’s implementation of that method. The clustering method was published openly, along with its mistakes, but Chainalysis sells private analysis that outsiders cannot check.</p>
+</section>
+</section>
+<section id="why-does-it-matter" class="level2">
+<h2 class="anchored" data-anchor-id="why-does-it-matter">Why Does it Matter?</h2>
 <p>I believe that analyzing the blockchain is often justified. The data is public, and utilizing it to catch criminals makes sense and is reasonable. To me, the larger issue is power.</p>
-<p><strong>Who benefits?</strong></p>
+<section id="who-benefits" class="level3">
+<h3 class="anchored" data-anchor-id="who-benefits">Who benefits?</h3>
 <p>Governments gain a powerful way to track money. Companies like Chainalysis make a profit selling analysis of data that users created for free.</p>
-<p><strong>Who is harmed?</strong></p>
+</section>
+<section id="who-is-harmed" class="level3">
+<h3 class="anchored" data-anchor-id="who-is-harmed">Who is harmed?</h3>
 <p>Regular Bitcoin users, who were promised privacy and never agreed to be tracked. Also, defendants who have to argue against evidence from a private tool that has no outside checks (Schwartz, 2024).</p>
-<p><strong>Profit, surveillance or power?</strong></p>
+</section>
+<section id="profit-surveillance-or-power" class="level3">
+<h3 class="anchored" data-anchor-id="profit-surveillance-or-power">Profit, surveillance or power?</h3>
 <p>Mostly surveillance and power, with profit close behind. The original research was open about its methods and mistakes (Meiklejohn et al., 2013). But once companies began to sell these methods, the ability to track an entire financial system ended up with a few companies and the government agencies that pay them.</p>
 <p>Bitcoin was created so that people wouldn’t need a central authority, but now these tools mostly serve the authorities themselves. Catching criminals is a good thing, but the tools that are used to catch them should be open to outside review and criticism.</p>
-<p><strong>References</strong></p>
+</section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
 <p>Meiklejohn, S., Pomarole, M., Jordan, G., Levchenko, K., McCoy, D., Voelker, G. M., and Savage, S. (2013), “A Fistful of Bitcoins: Characterizing Payments Among Men with No Names,” in <em>Proceedings of the 2013 Internet Measurement Conference (IMC ’13)</em>, Barcelona, Spain: ACM, pp.&nbsp;127–140. <a href="https://doi.org/10.1145/2504730.2504747" class="uri">https://doi.org/10.1145/2504730.2504747</a></p>
 <p>Nakamoto, S. (2008), “Bitcoin: A Peer-to-Peer Electronic Cash System.” <a href="https://bitcoin.org/bitcoin.pdf" class="uri">https://bitcoin.org/bitcoin.pdf</a></p>
 <p>Schwartz, L. (2024), “Crypto Tracing Is Revolutionizing Crime-Fighting, but Critics Call It a ‘Junk Science.’ Inside the Raging Debate over Blockchain Analytics,” <em>Fortune</em>, March 13, 2024. <a href="https://fortune.com/crypto/2024/03/13/blockchain-analysis-chainalysis-bitcoin-fog-law-enforcement/" class="uri">https://fortune.com/crypto/2024/03/13/blockchain-analysis-chainalysis-bitcoin-fog-law-enforcement/</a></p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

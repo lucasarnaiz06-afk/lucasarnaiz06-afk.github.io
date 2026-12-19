@@ -10,23 +10,46 @@ execute:
   message: false
 ---
 
-**Introduction**
+## Introduction
+
 This analysis explores Lego sets over the years to see how the number of sets produced has grown over time.
 
-**Data Sources:**
-- [TidyTuesday Lego Sets](https://github.com/rfordatascience/tidytuesday/blob/master/data/2022/2022-09-06/readme.md)
-- Original Data: [Rebrickable](https://rebrickable.com/downloads/)
+## Data Sources
 
-**Analysis**
+The data comes from TidyTuesday, which republished the LEGO catalog database from Rebrickable; full citations are in the References section at the end of this page.
+
+## Analysis
 
 ```{r}
 library(tidyverse)
 
 # Load data
 lego_sets <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2022/2022-09-06/sets.csv.gz')
+```
 
+
+The dataset has 19,798 Lego sets and 6 columns.
+
+The table below has each set's number, name, release year and number of pieces in the set.
+
+```{r}
+#| label: tbl-lego-first-look
+#| tbl-cap: "The first six rows of the LEGO sets data, showing the year column used on this page and some context."
+# show a few rows of the columns used here
+lego_sets |>
+  select(set_num, name, year, num_parts) |>
+  head(6) |>
+  knitr::kable()
+```
+
+```{r}
+#| label: fig-lego-sets-per-year
+#| fig-cap: "The number of new LEGO sets released each year has grown from a few in 1949 to more than a thousand in 2021."
+#| fig-alt: "Line chart of the number of LEGO sets released each year from 1949 to 2021. The line stays low until the 1990s, then climbs to a peak of 1,092 sets in 2021."
 # count sets per year
 sets_per_year <- lego_sets |>
+  # drop 2022 because the data stops in September 2022
+  filter(year < 2022) |>
   group_by(year) |>
   summarize(total_sets = n())
 
@@ -38,3 +61,11 @@ ggplot(data = sets_per_year, aes(x = year, y = total_sets)) +
     y = "Total Sets"
   )
 ```
+
+Starting at only 5 sets in 1949, the number of set released per year grow and peaked at 1,092 in 2021. I left out 2022 because the data ends in September 2022.
+
+## References
+
+Data Science Learning Community (2024). *Tidy Tuesday: A weekly social data project*. "LEGO sets" dataset, 2022-09-06. <https://github.com/rfordatascience/tidytuesday/blob/master/data/2022/2022-09-06/readme.md>
+
+Rebrickable (2022). LEGO sets, parts and inventories database (csv downloads). <https://rebrickable.com/downloads/>

@@ -1,0 +1,297 @@
+---
+title: "Website Presentation"
+author: "Lucas Arnaiz"
+subtitle: "December 18, 2026"
+format:
+  revealjs:
+    scrollable: true
+    slide-number: true
+    show-slide-number: all
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+## The question
+
+
+- Once a driver is pulled over, do some races get searched more often than others?
+- Once police conduct a search, how often is contraband found?
+- If I find that a group is searched more often but contraband is found less often, that implies that the group is being searched with less evidence.
+
+```{r}
+#| include: false
+library(tidyverse)
+
+Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
+
+con_traffic <- DBI::dbConnect(
+  RMariaDB::MariaDB(),
+  dbname = "traffic",
+  host = Sys.getenv("TRAFFIC_HOST"),
+  user = Sys.getenv("TRAFFIC_USER"),
+  password = Sys.getenv("TRAFFIC_PWD"),
+  bigint = "numeric"
+)
+```
+
+## The data {.smaller}
+
+- Stanford Open Policing Project: public records of police traffic stops
+- Vehicle stops only in 4 different California cities
+- Oakland only started recording contraband in 2016
+
+```{sql}
+--| connection: con_traffic
+
+SELECT 'Oakland' AS city, MIN(date) AS first_stop, MAX(date) AS last_stop,
+       COUNT(*) AS stops, SUM(search_conducted) AS searches,
+       ROUND(100 * AVG(search_conducted), 1) AS pct_searched
+FROM ca_oakland_2020_04_01
+WHERE type = 'vehicular' AND date >= '2016-01-01'
+
+UNION ALL
+
+SELECT 'San Jose' AS city, MIN(date) AS first_stop, MAX(date) AS last_stop,
+       COUNT(*) AS stops, SUM(search_conducted) AS searches,
+       ROUND(100 * AVG(search_conducted), 1) AS pct_searched
+FROM ca_san_jose_2020_04_01
+WHERE type = 'vehicular' AND search_conducted IS NOT NULL
+
+UNION ALL
+
+SELECT 'San Francisco' AS city, MIN(date) AS first_stop, MAX(date) AS last_stop,
+       COUNT(*) AS stops, SUM(search_conducted) AS searches,
+       ROUND(100 * AVG(search_conducted), 1) AS pct_searched
+FROM ca_san_francisco_2020_04_01
+WHERE type = 'vehicular'
+
+UNION ALL
+
+SELECT 'San Diego' AS city, MIN(date) AS first_stop, MAX(date) AS last_stop,
+       COUNT(*) AS stops, SUM(search_conducted) AS searches,
+       ROUND(100 * AVG(search_conducted), 1) AS pct_searched
+FROM ca_san_diego_2020_04_01
+WHERE type = 'vehicular'
+
+ORDER BY stops DESC;
+```
+
+## How I measured it
+
+- **Search rate:** percent of stops that led to a search
+- **Hit rate:** percent of searches that found contraband
+- Each city got its own SQL query, then I combined them with `UNION ALL`
+
+```sql
+SELECT 'Oakland' AS city, subject_race,
+       100 * AVG(search_conducted) AS search_pct,
+       100 * SUM(contraband_found) / SUM(search_conducted) AS hit_pct
+FROM ca_oakland_2020_04_01
+WHERE type = 'vehicular' AND date >= '2016-01-01'
+GROUP BY subject_race
+```
+
+```{sql}
+--| connection: con_traffic
+--| output.var: "race_rates"
+
+SELECT 'Oakland' AS city, subject_race,
+       100 * AVG(search_conducted) AS search_pct,
+       100 * SUM(contraband_found) / SUM(search_conducted) AS hit_pct
+FROM ca_oakland_2020_04_01
+WHERE type = 'vehicular' AND date >= '2016-01-01'
+  AND subject_race IN ('black', 'hispanic', 'white', 'asian/pacific islander')
+GROUP BY subject_race
+
+UNION ALL
+
+SELECT 'San Jose' AS city, subject_race,
+       100 * AVG(search_conducted) AS search_pct,
+       100 * SUM(contraband_found) / SUM(search_conducted) AS hit_pct
+FROM ca_san_jose_2020_04_01
+WHERE type = 'vehicular'
+  AND subject_race IN ('black', 'hispanic', 'white', 'asian/pacific islander')
+GROUP BY subject_race
+
+UNION ALL
+
+SELECT 'San Francisco' AS city, subject_race,
+       100 * AVG(search_conducted) AS search_pct,
+       100 * SUM(contraband_found) / SUM(search_conducted) AS hit_pct
+FROM ca_san_francisco_2020_04_01
+WHERE type = 'vehicular'
+  AND subject_race IN ('black', 'hispanic', 'white', 'asian/pacific islander')
+GROUP BY subject_race
+
+UNION ALL
+
+SELECT 'San Diego' AS city, subject_race,
+       100 * AVG(search_conducted) AS search_pct,
+       100 * SUM(contraband_found) / SUM(search_conducted) AS hit_pct
+FROM ca_san_diego_2020_04_01
+WHERE type = 'vehicular'
+  AND subject_race IN ('black', 'hispanic', 'white', 'asian/pacific islander')
+GROUP BY subject_race
+
+ORDER BY city, subject_race;
+```
+
+## Who gets searched
+
+
+```{r}
+#| label: fig-search-rate
+#| fig-cap: "Black and Hispanic drivers are searched more often after a stop in every city."
+#| fig-alt: "Bar chart of search rate by city, with one bar for each driver race. We can see that the bars for Black and Hispanic drivers are taller than the bars for White and Asian/Pacific Islander drivers in every city."
+#| fig-height: 4
+race_rates <- race_rates |> mutate(subject_race = str_to_title(subject_race))
+
+ggplot(race_rates, aes(x = city, y = search_pct, fill = subject_race)) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Percent of vehicle stops that led to a search",
+    x = "City",
+    y = "Search rate",
+    fill = "Driver race"
+  )
+```
+
+## What the searches find
+
+```{r}
+#| label: fig-hit-rate
+#| fig-cap: "Searches of White drivers find contraband more often than searches of Black or Hispanic drivers in every city."
+#| fig-alt: "Bar chart of hit rate by city, with one bar for each driver race. The bars for White drivers is taller than the bars for Black and Hispanic drivers in every city."
+#| fig-height: 4
+ggplot(race_rates, aes(x = city, y = hit_pct, fill = subject_race)) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Percent of searches that found contraband (hit rate)",
+    x = "City",
+    y = "Hit rate (% of searches)",
+    fill = "Driver race"
+  )
+```
+
+## What this means
+
+- In all four cities, Black and Hispanic drivers were searched more often
+- In all those cities, those searches had a lower hit rate than the searches of White drivers
+- Suggests: Police require less evidence to search Black and Hispanic drivers
+- This matches the national results in Pierson et al. (2020)
+
+## Limitations
+
+- Each city covers different years
+- Reasons for searches are not present
+- Only the four largest race groups are included
+
+**Data:** Stanford Open Policing Project. **Paper:** Pierson et al. (2020), *Nature Human Behaviour*.
+
+```{r}
+#| include: false
+DBI::dbDisconnect(con_traffic)
+```
+
+## Other projects on my site
+
+- **Coffee Ratings:** countries with the most reviews
+- **Lego Sets:** new sets released each year since 1949
+- **Satoshi's Words:** who Bitcoin's creator replied to
+- **Prime Numbers Simulation:** how common primes are
+- **Bitcoin Surveillance Ethics:** an essay on tracking users
+
+## Who did Satoshi reply to?
+
+- Regex pulls the username from each reply
+- I found that most replies went to many different users rather than a small inside circle
+
+```{r}
+#| label: fig-replies-by-user
+#| fig-cap: "Satoshi replied to a few users often, but most replies went to users grouped as Other."
+#| fig-alt: "Horizontal bar chart of number of replies by forum username. The Other bar is the longest at 80 replies, followed by knightmb at 11, gavinandresen at 9, jgarzik at 8 and theymos at 7. Six more users have 4 or 5 replies each."
+#| fig-height: 3.5
+satoshi <- read_csv("data/satoshi_messages.csv") #load the data
+
+#clean the data
+satoshi_clean <- satoshi |>
+  filter(!is.na(Message)) |>
+  mutate(Message = str_replace_all(Message, "\u00a0", " "),
+         has_quote = str_detect(Message, "Quote from:"))
+
+#isolate for replies
+quotes <- satoshi_clean |>
+  filter(has_quote) |>
+  mutate(header = str_extract(Message, "Quote from: .+"),
+         date = mdy(str_extract(header, "[A-Z][a-z]+ \\d{1,2}, \\d{4}")),
+         user = str_extract(
+           header,
+           "(?<=Quote from: ).+(?= \\w+ [A-Z][a-z]+ \\d{1,2}, \\d{4})"
+         )) |>
+  filter(!is.na(date)) #exclude one case where there is no date
+
+#plot the number of replies per user
+quotes |>
+  mutate(user = fct_lump_min(user, min = 4),
+         user = fct_infreq(user),
+         user = fct_relevel(user, "Other", after = Inf)) |>
+  ggplot(aes(y = fct_rev(user))) +
+  geom_bar(fill = "#F7931A") + #bitcoin orange
+  labs(title = "Who Satoshi Replied To Most Often on the Forum",
+       x = "Number of replies", y = "Forum username")
+```
+
+## How common are primes?
+
+- Theory: about 1 in ln(N) numbers near N is prime
+- For a bunch of different N's, I tested 1,000 random nearby numbers and tested for primality
+
+```{r}
+#| label: fig-prime-density
+#| fig-cap: "The simulation shows that the share of primes near N follows the 1/ln(N) curve"
+#| fig-alt: "Scatter plot with error bars of the proportion of sampled integers that are prime against N on a log scale from 100 to 1 trillion, with the curve 1/ln(N) drawn through it. The estimates fall from 0.20 at N = 100 to about 0.04 at N = 1 trillion and stay close to the curve."
+#| fig-height: 3.5
+set.seed(47) # same random numbers every time the page renders
+
+# TRUE if n is prime, FALSE if n is composite
+is_prime <- function(n) {
+  if (n < 2) return(FALSE)
+  d <- 2
+  while (d * d <= n) {           # only need to check divisors up to sqrt(n)
+    if (n %% d == 0) return(FALSE)
+    d <- d + 1
+  }
+  TRUE
+}
+
+# pick n_samples random integers between N and 2N
+# Then, returns the proportion that are prime
+prop_prime <- function(N, n_samples = 1000) {
+  samples <- N + sample.int(N, n_samples, replace = TRUE) - 1
+  mean(map_lgl(samples, is_prime))
+}
+
+prime_sims <- tibble(N = 10^(2:12)) |>
+  mutate(estimate = map_dbl(N, prop_prime),
+         se = sqrt(estimate * (1 - estimate) / 1000))
+
+ggplot(prime_sims, aes(x = N)) +
+  geom_function(fun = \(x) 1 / log(x), aes(color = "Prime Number Theorem: 1/ln(N)")) +
+  geom_errorbar(aes(ymin = estimate - 2 * se, ymax = estimate + 2 * se,
+                    color = "Simulation estimate"), width = 0.1) +
+  geom_point(aes(y = estimate, color = "Simulation estimate"), size = 2) +
+  scale_x_log10() +
+  labs(
+    title = "Primes around N get rarer as N increases",
+    x = "N (log scale)",
+    y = "Proportion that are prime",
+    color = NULL
+  )
+```
+
+## Thank you
+
+All of the write-ups and code are on my website: <https://lucasarnaiz06-afk.github.io/>
